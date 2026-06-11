@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Charles Musyoka — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0B1F3A;
+      --teal: #0E7C6E;
+      --teal-light: #12A98F;
+      --cream: #F7F5F0;
+      --sand: #E8E3D8;
+      --text: #1C1C1C;
+      --muted: #6B7280;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(11, 31, 58, 0.97);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      color: var(--white);
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      padding: 7rem 2.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,124,110,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(14,124,110,0.25);
+      color: var(--teal-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span { color: var(--teal-light); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.85);
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--teal-light); color: var(--teal-light); }
+
+    /* SECTION BASE */
+    section { padding: 5rem 2.5rem; }
+
+    .section-inner { max-width: 900px; margin: 0 auto; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 40px; height: 1.5px;
+      background: var(--teal);
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--navy);
+      margin-bottom: 2.5rem;
+      line-height: 1.2;
+    }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: #374151;
+      margin-bottom: 1rem;
+      font-size: 0.975rem;
+      line-height: 1.8;
+    }
+
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .detail-card {
+      background: var(--cream);
+      border-left: 3px solid var(--teal);
+      padding: 1rem 1.25rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .detail-card .label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .detail-card .value {
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    /* SKILLS */
+    #skills { background: var(--cream); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-group {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 1.5rem;
+      border-top: 3px solid var(--teal);
+    }
+
+    .skill-group h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: var(--cream);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+      border: 1px solid var(--sand);
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--white); }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px; bottom: 0;
+      width: 2px;
+      background: var(--sand);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 1.75rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.575rem; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--teal);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-role {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .timeline-period {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--teal);
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .timeline-org {
+      font-size: 0.85rem;
+      color: var(--teal);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: #4B5563;
+      line-height: 1.75;
+    }
+
+    .timeline-desc ul {
+      padding-left: 1.1rem;
+      margin-top: 0.4rem;
+    }
+
+    .timeline-desc ul li { margin-bottom: 0.3rem; }
+
+    /* EDUCATION */
+    #education { background: var(--navy); }
+
+    #education .section-title { color: var(--white); }
+    #education .section-label { color: var(--teal-light); }
+    #education .section-label::after { background: var(--teal-light); }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .edu-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 1.5rem;
+      transition: background 0.2s;
+    }
+
+    .edu-card:hover { background: rgba(255,255,255,0.1); }
+
+    .edu-card .degree {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-card .institution {
+      font-size: 0.85rem;
+      color: var(--teal-light);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-card .years {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* CONTACT */
+    #contact { background: var(--cream); }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-intro p {
+      font-size: 0.975rem;
+      color: #374151;
+      line-height: 1.8;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--white);
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+      border: 1px solid var(--sand);
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .contact-item:hover { border-color: var(--teal); transform: translateX(4px); }
+
+    .contact-icon {
+      width: 38px; height: 38px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg { width: 16px; height: 16px; fill: none; stroke: white; stroke-width: 2; }
+
+    .contact-item-text .ci-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-item-text .ci-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 2rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.78rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Charles Musyoka</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Open to opportunities</span>
+    <h1>Biochemist.<br/><span>Medical Sales</span><br/>Professional.</h1>
+    <p class="hero-sub">
+      Science-trained, field-tested. I combine a solid foundation in biochemistry with proven sales and communication skills — helping healthcare organisations and pharma companies connect their products to the right people.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a Biochemistry graduate from the University of Eldoret with hands-on experience spanning clinical lab work, field sales, data collection, and community engagement.
+        </p>
+        <p>
+          My goal is to build a career in medical or pharmaceutical sales — a role where my scientific background, interpersonal skills, and drive to deliver results come together to make a real difference in healthcare access and outcomes.
+        </p>
+        <p>
+          I've worked in fast-paced field environments, managed customer relationships, and communicated complex information clearly to diverse audiences. I bring both the technical knowledge and the people skills the role demands.
+        </p>
+      </div>
+      <div class="about-details">
+        <div class="detail-card">
+          <div class="label">Location</div>
+          <div class="value">Nairobi, Kenya</div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Email</div>
+          <div class="value">musyokacharles27@gmail.com</div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Phone</div>
+          <div class="value">0740 352 416</div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Degree</div>
+          <div class="value">BSc Biochemistry — University of Eldoret</div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Target Role</div>
+          <div class="value">Medical / Pharmaceutical Sales Representative</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">What I Bring</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Laboratory & Science</h3>
+        <div class="skill-tags">
+          <span class="tag">Biochemical Assays</span>
+          <span class="tag">Enzyme Kinetics</span>
+          <span class="tag">Spectrophotometry</span>
+          <span class="tag">HPLC / Chromatography</span>
+          <span class="tag">PCR & Gel Electrophoresis</span>
+          <span class="tag">Protein Purification</span>
+          <span class="tag">Sample Preparation</span>
+          <span class="tag">Quality Control</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Sales & Field Work</h3>
+        <div class="skill-tags">
+          <span class="tag">Product Promotion</span>
+          <span class="tag">Customer Engagement</span>
+          <span class="tag">In-Store Merchandising</span>
+          <span class="tag">Sales Targets</span>
+          <span class="tag">Field Campaigns</span>
+          <span class="tag">Relationship Building</span>
+          <span class="tag">Persuasive Communication</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Professional Skills</h3>
+        <div class="skill-tags">
+          <span class="tag">Data Entry & Analysis</span>
+          <span class="tag">Report Writing</span>
+          <span class="tag">MS Word & Excel</span>
+          <span class="tag">APA / Harvard Formatting</span>
+          <span class="tag">Public Speaking</span>
+          <span class="tag">Time Management</span>
+          <span class="tag">Team Collaboration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">Work History</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">Promoter / Field Sales Representative</div>
+          <div class="timeline-period">2024 – 2025</div>
+        </div>
+        <div class="timeline-org">Golden Marketing Ltd — Kenya</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Promoted Unilever FMCG products across supermarkets and retail outlets, driving visibility and sales.</li>
+            <li>Conducted product demonstrations and sampling to engage shoppers and influence purchase decisions.</li>
+            <li>Managed in-store activations, shelf placement, and merchandising in line with brand guidelines.</li>
+            <li>Collected and reported real-time field feedback and sales performance data.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">Industrial Attachment — Clinical Biochemistry</div>
+          <div class="timeline-period">2023 (3 months)</div>
+        </div>
+        <div class="timeline-org">Kitui County Referral Hospital, Kenya</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Performed routine biochemical tests and sample analysis in a hospital laboratory setting.</li>
+            <li>Assisted in quality control, result interpretation, and equipment maintenance.</li>
+            <li>Collaborated with medical lab technologists and healthcare teams on patient diagnostics.</li>
+            <li>Applied biosafety protocols and developed strong attention to detail under clinical conditions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">Field Data Collector / Research Assistant</div>
+          <div class="timeline-period">2022 (2 months)</div>
+        </div>
+        <div class="timeline-org">Tiva Research, Kenya</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Conducted field surveys and interviews across diverse communities ahead of Kenya's 2022 General Elections.</li>
+            <li>Gathered data on public opinion, voter sentiments, and political preferences using structured questionnaires.</li>
+            <li>Demonstrated cultural sensitivity, ethical data handling, and ability to work independently in the field.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">ICT Clerk / Presiding Officer</div>
+          <div class="timeline-period">2022</div>
+        </div>
+        <div class="timeline-org">IEBC, Kenya</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Managed continuous voter registration using BVR kits and handled customer service queries.</li>
+            <li>Supervised call centre officials and coordinated logistics during the general elections.</li>
+            <li>Performed data entry and document preparation in Excel and Word.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">Freelance Academic Writer & Transcriptionist</div>
+          <div class="timeline-period">2021 – 2023</div>
+        </div>
+        <div class="timeline-org">Self-employed</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Wrote academic essays across history, business, English, and nursing in Harvard, MLA, APA, and Chicago formats.</li>
+            <li>Transcribed audio recordings and performed proofreading and research tasks.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="degree">BSc Biochemistry</div>
+        <div class="institution">University of Eldoret</div>
+        <div class="years">2021 – 2024</div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">Kenya Certificate of Secondary Education</div>
+        <div class="institution">Secondary School</div>
+        <div class="years">2016 – 2019</div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">Kenya Certificate of Primary Education</div>
+        <div class="institution">Primary School</div>
+        <div class="years">2007 – 2015</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-wrapper">
+      <div class="contact-intro">
+        <p>
+          I'm actively looking for opportunities in medical sales, pharmaceutical representation, or related healthcare roles in Kenya and beyond.
+        </p>
+        <br/>
+        <p>
+          If you're hiring or know of a relevant opening, I'd love to hear from you. Feel free to reach out by email or phone — I respond promptly.
+        </p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:musyokacharles27@gmail.com" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <div class="ci-label">Email</div>
+            <div class="ci-value">musyokacharles27@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+254740352416" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 0 1 .22 2.84 2 2 0 012.22 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.66-.66a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <div class="ci-label">Phone</div>
+            <div class="ci-value">0740 352 416</div>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <div class="ci-label">Location</div>
+            <div class="ci-value">Nairobi, Kenya</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Charles Musyoka · Biochemist & Medical Sales Professional · Nairobi, Kenya</p>
+</footer>
+
+</body>
+</html>
